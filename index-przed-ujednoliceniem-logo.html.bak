@@ -1,0 +1,816 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow - Panel projektowy</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="users.css">
+    <link rel="stylesheet" href="members.css">
+    <link rel="stylesheet" href="assignees.css">
+
+    <!-- Ochrona CSRF -->
+    <script src="security.js" defer></script>
+
+    <!-- Uprawnienia użytkownika -->
+    <script src="permissions.js" defer></script>
+
+    <!-- Moduły aplikacji -->
+    <script src="script.js" defer></script>
+    <script src="projects.js" defer></script>
+    <script src="users.js" defer></script>
+    <script src="members.js" defer></script>
+
+    <style>
+
+        /* LOGO JAK NA STRONIE LOGOWANIA */
+
+        .sidebar h2::before {
+            content: "✓";
+            width: 46px;
+            height: 46px;
+            font-size: 30px;
+            line-height: 1;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* MENU BOCZNE */
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar nav {
+            flex-shrink: 0;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 30px;
+        }
+
+        .sidebar-divider {
+            height: 1px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .sidebar-logout-btn {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 12px;
+            width: 100%;
+            min-height: 46px;
+            padding: 12px 15px;
+            border: 1px solid transparent;
+            border-radius: 11px;
+            background: transparent;
+            color: #b7c1d5;
+            font-size: 14px;
+            font-weight: 500;
+            text-align: left;
+            box-shadow: none;
+            cursor: pointer;
+            transition:
+                background-color 0.2s ease,
+                color 0.2s ease;
+        }
+
+        .sidebar-logout-btn:hover:not(:disabled) {
+            background: rgba(220, 64, 82, 0.14);
+            border-color: rgba(220, 64, 82, 0.12);
+            color: #ffb8c2;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .sidebar-logout-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .sidebar-logout-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-logout-icon svg {
+            width: 19px;
+            height: 19px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* GORNY PASEK */
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .current-user-box {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 8px 13px;
+            border: 1px solid #e2e5ed;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        .current-user-avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: #efedff;
+            color: #6157e8;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .current-user-details {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .current-user-details strong {
+            color: #253047;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .current-user-details span {
+            color: #7a8497;
+            font-size: 11px;
+        }
+
+        /* RESPONSYWNOSC */
+
+        @media (max-width: 760px) {
+
+            .sidebar-bottom {
+                margin-top: 14px;
+                padding-top: 0;
+            }
+
+            .sidebar-divider {
+                margin-bottom: 12px;
+            }
+
+            .sidebar-logout-btn {
+                width: auto;
+                min-height: 40px;
+                padding: 9px 13px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 650px) {
+
+            .topbar-actions {
+                width: 100%;
+            }
+
+            .current-user-box {
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- MENU BOCZNE -->
+
+    <aside class="sidebar">
+
+        <h2>TaskFlow</h2>
+
+        <nav aria-label="Nawigacja główna">
+
+            <a href="#" class="active">
+                Panel główny
+            </a>
+
+            <a href="#projects">
+                Moje projekty
+            </a>
+
+            <a href="#tasks">
+                Zadania
+            </a>
+
+            <a href="#team">
+                Zespół
+            </a>
+
+        </nav>
+
+        <!-- WYLOGOWANIE NA DOLE MENU -->
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-divider"></div>
+
+            <button
+                    id="logoutBtn"
+                    class="sidebar-logout-btn"
+                    type="button">
+
+                <span
+                        class="sidebar-logout-icon"
+                        aria-hidden="true">
+
+                    <svg viewBox="0 0 24">
+
+                        <path d="M10 17l5-5-5-5"></path>
+
+                        <path d="M15 12H3"></path>
+
+                        <path d="M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"></path>
+
+                    </svg>
+
+                </span>
+
+                <span>Wyloguj</span>
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- GLOWNA ZAWARTOSC -->
+
+    <main class="main-content">
+
+        <!-- GORNY PASEK -->
+
+        <header class="topbar">
+
+            <div class="topbar-heading">
+
+                <h1>Panel projektowy</h1>
+
+                <p>
+                    Zarządzaj zadaniami swojego zespołu
+                </p>
+
+            </div>
+
+            <div class="topbar-actions">
+
+                <div
+                        class="current-user-box"
+                        aria-label="Zalogowany użytkownik">
+
+                    <div class="current-user-avatar">
+                        <span aria-hidden="true">✓</span>
+                    </div>
+
+                    <div class="current-user-details">
+
+                        <strong id="currentUserName">
+                            Ładowanie...
+                        </strong>
+
+                        <span id="currentUserRole">
+                            Sprawdzanie uprawnień...
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PROJEKTY -->
+
+        <section id="projects" class="projects">
+
+            <div class="projects-header">
+
+                <h2>Moje projekty</h2>
+
+                <button
+                        id="addProjectBtn"
+                        type="button">
+                    + Nowy projekt
+                </button>
+
+            </div>
+
+            <div
+                    id="projectsContainer"
+                    class="projects-grid">
+            </div>
+
+        </section>
+
+
+        <!-- ZADANIA -->
+
+        <section id="tasks" class="tasks">
+
+            <div class="tasks-section-header">
+
+                <h2>Zadania</h2>
+
+                <button
+                        id="addTaskBtn"
+                        type="button">
+                    + Nowe zadanie
+                </button>
+
+            </div>
+
+            <!-- FILTROWANIE ZADAN -->
+
+            <div class="project-filter">
+
+                <label for="projectFilter">
+                    Wyświetlane zadania:
+                </label>
+
+                <select id="projectFilter">
+
+                    <option value="all">
+                        Wszystkie projekty
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- TABLICA KANBAN -->
+
+            <div class="kanban-board">
+
+                <div
+                        class="kanban-column"
+                        id="todoColumn">
+
+                    <h3>Do zrobienia</h3>
+
+                </div>
+
+                <div
+                        class="kanban-column"
+                        id="progressColumn">
+
+                    <h3>W trakcie</h3>
+
+                </div>
+
+                <div
+                        class="kanban-column"
+                        id="doneColumn">
+
+                    <h3>Zakończone</h3>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- UZYTKOWNICY -->
+
+        <section id="team" class="team-section">
+
+            <div class="team-header">
+
+                <div>
+
+                    <h2>Zespół projektowy</h2>
+
+                    <p>
+                        Użytkownicy aplikacji TaskFlow
+                    </p>
+
+                </div>
+
+                <button
+                        id="addUserBtn"
+                        type="button"
+                        hidden>
+                    + Dodaj użytkownika
+                </button>
+
+            </div>
+
+            <div
+                    id="usersContainer"
+                    class="users-grid">
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- FORMULARZ ZADANIA -->
+
+<dialog id="taskDialog" class="task-dialog">
+
+    <form id="taskForm">
+
+        <h2 id="taskDialogTitle">
+            Nowe zadanie
+        </h2>
+
+        <label for="taskTitle">
+            Nazwa zadania *
+        </label>
+
+        <input
+                type="text"
+                id="taskTitle"
+                maxlength="100"
+                required>
+
+        <label for="taskDescription">
+            Opis (opcjonalnie)
+        </label>
+
+        <textarea
+                id="taskDescription"
+                rows="3"></textarea>
+
+        <label for="taskPriority">
+            Priorytet *
+        </label>
+
+        <select id="taskPriority" required>
+
+            <option value="" selected disabled>
+                Wybierz priorytet
+            </option>
+
+            <option value="Niski">
+                Niski
+            </option>
+
+            <option value="Średni">
+                Średni
+            </option>
+
+            <option value="Wysoki">
+                Wysoki
+            </option>
+
+        </select>
+
+        <label for="taskDeadline">
+            Termin wykonania *
+        </label>
+
+        <input
+                type="date"
+                id="taskDeadline"
+                required>
+
+        <label for="taskProject">
+            Projekt *
+        </label>
+
+        <select id="taskProject" required>
+
+            <option value="" selected disabled>
+                Wybierz projekt
+            </option>
+
+        </select>
+
+        <label for="taskAssignee">
+            Osoba odpowiedzialna (opcjonalnie)
+        </label>
+
+        <select id="taskAssignee">
+
+            <option value="">
+                Bez przypisanej osoby
+            </option>
+
+        </select>
+
+        <p class="assignee-form-hint">
+            Możesz wybrać wyłącznie osobę
+            należącą do zespołu wybranego projektu.
+        </p>
+
+        <div class="form-actions">
+
+            <button
+                    type="button"
+                    id="cancelTaskBtn">
+                Anuluj
+            </button>
+
+            <button
+                    type="submit"
+                    id="submitTaskBtn">
+                Dodaj zadanie
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+
+<!-- FORMULARZ PROJEKTU -->
+
+<dialog id="projectDialog" class="task-dialog">
+
+    <form id="projectForm">
+
+        <h2 id="projectDialogTitle">
+            Nowy projekt
+        </h2>
+
+        <label for="projectName">
+            Nazwa projektu *
+        </label>
+
+        <input
+                type="text"
+                id="projectName"
+                maxlength="100"
+                required>
+
+        <label for="projectDescription">
+            Opis projektu (opcjonalnie)
+        </label>
+
+        <textarea
+                id="projectDescription"
+                rows="4"></textarea>
+
+        <div class="form-actions">
+
+            <button
+                    type="button"
+                    id="cancelProjectBtn">
+                Anuluj
+            </button>
+
+            <button
+                    type="submit"
+                    id="submitProjectBtn">
+                Utwórz projekt
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+
+<!-- FORMULARZ UZYTKOWNIKA -->
+
+<dialog id="userDialog" class="user-dialog">
+
+    <form id="userForm">
+
+        <h2 id="userDialogTitle">
+            Nowy użytkownik
+        </h2>
+
+        <label for="userFullName">
+            Imię i nazwisko *
+        </label>
+
+        <input
+                type="text"
+                id="userFullName"
+                maxlength="100"
+                autocomplete="name"
+                required>
+
+        <label for="userEmail">
+            Adres e-mail *
+        </label>
+
+        <input
+                type="email"
+                id="userEmail"
+                maxlength="150"
+                autocomplete="email"
+                required>
+
+        <div class="user-form-actions">
+
+            <button
+                    type="button"
+                    id="cancelUserBtn">
+                Anuluj
+            </button>
+
+            <button
+                    type="submit"
+                    id="submitUserBtn">
+                Dodaj użytkownika
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+
+<!-- ZARZADZANIE ZESPOLEM -->
+
+<dialog id="membersDialog" class="members-dialog">
+
+    <div class="members-dialog-header">
+
+        <div>
+
+            <h2 id="membersDialogTitle">
+                Zarządzaj zespołem
+            </h2>
+
+            <p id="membersProjectName"></p>
+
+        </div>
+
+        <button
+                type="button"
+                id="closeMembersBtn"
+                aria-label="Zamknij okno">
+            &times;
+        </button>
+
+    </div>
+
+    <!-- DODAWANIE CZLONKA -->
+
+    <form id="addMemberForm">
+
+        <h3>Dodaj członka projektu</h3>
+
+        <label for="memberUserSelect">
+            Użytkownik *
+        </label>
+
+        <select id="memberUserSelect" required>
+
+            <option value="" selected disabled>
+                Wybierz użytkownika
+            </option>
+
+        </select>
+
+        <label for="memberRoleSelect">
+            Rola w projekcie *
+        </label>
+
+        <select id="memberRoleSelect" required>
+
+            <option value="MEMBER">
+                Członek zespołu
+            </option>
+
+            <option value="OWNER">
+                Kierownik projektu
+            </option>
+
+        </select>
+
+        <button
+                id="submitMemberBtn"
+                type="submit">
+            + Dodaj do zespołu
+        </button>
+
+    </form>
+
+    <!-- LISTA CZLONKOW -->
+
+    <div class="members-list-section">
+
+        <h3>Członkowie projektu</h3>
+
+        <div id="projectMembersContainer">
+        </div>
+
+    </div>
+
+</dialog>
+
+
+<!-- BEZPIECZNE WYLOGOWANIE -->
+
+<script>
+    "use strict";
+
+    document.addEventListener("DOMContentLoaded", () => {
+
+        const logoutButton =
+            document.getElementById("logoutBtn");
+
+        if (!logoutButton) {
+            return;
+        }
+
+        logoutButton.addEventListener(
+            "click",
+            async () => {
+
+                logoutButton.disabled = true;
+
+                logoutButton.textContent =
+                    "Wylogowywanie...";
+
+                try {
+
+                    // security.js dolacza token CSRF.
+                    const response = await fetch(
+                        "/logout",
+                        {
+                            method: "POST",
+                            credentials: "same-origin"
+                        }
+                    );
+
+                    if (!response.ok) {
+
+                        throw new Error(
+                            "Serwer odrzucił wylogowanie."
+                        );
+                    }
+
+                    window.location.replace(
+                        "/login.html?logout"
+                    );
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    alert(
+                        "Nie udało się wylogować. " +
+                        "Spróbuj ponownie."
+                    );
+
+                    logoutButton.disabled = false;
+
+                    // Przywracamy przycisk z ikonka.
+                    logoutButton.innerHTML = `
+                        <span class="sidebar-logout-icon"
+                              aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M10 17l5-5-5-5"></path>
+                                <path d="M15 12H3"></path>
+                                <path d="M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"></path>
+                            </svg>
+                        </span>
+                        <span>Wyloguj</span>
+                    `;
+                }
+            }
+        );
+    });
+</script>
+
+</body>
+</html>

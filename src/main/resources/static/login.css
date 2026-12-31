@@ -1,0 +1,342 @@
+
+/* ========================================
+   TASKFLOW - EKRAN LOGOWANIA
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family:
+        "Segoe UI",
+        Arial,
+        sans-serif;
+    color: #20283e;
+    background: #f7f8fc;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+.login-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+/* ========================================
+   LEWA CZĘŚĆ
+======================================== */
+
+.login-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px 8%;
+    background:
+        radial-gradient(
+            circle at 80% 75%,
+            rgba(116, 103, 245, 0.22),
+            transparent 40%
+        ),
+        linear-gradient(
+            145deg,
+            #151d36,
+            #242a4a
+        );
+    color: white;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 25px;
+    font-weight: 750;
+}
+
+.brand-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #7467f5;
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.intro-content {
+    max-width: 550px;
+    padding: 50px 0;
+}
+
+.eyebrow {
+    margin: 0 0 22px;
+    color: #b7adff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.intro-content h1 {
+    margin: 0;
+    font-size: clamp(32px, 3.5vw, 56px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+}
+
+.intro-description {
+    margin: 25px 0 35px;
+    color: #cbd5e1;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.intro-features {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 15px;
+}
+
+.feature-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: rgba(116, 103, 245, 0.2);
+    color: #b7adff;
+    font-weight: bold;
+}
+
+.intro-footer {
+    margin: 28px 0 0;
+    color: #b7c1d5;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+/* ========================================
+   PRAWA CZĘŚĆ
+======================================== */
+
+.login-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 425px;
+}
+
+.mobile-brand {
+    display: none;
+}
+
+.welcome-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    background: #eeedff;
+    color: #5b52d6;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.login-card h2 {
+    margin: 0 0 12px;
+    font-size: 32px;
+    letter-spacing: -0.8px;
+}
+
+.login-subtitle {
+    margin: 0 0 30px;
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ========================================
+   FORMULARZ
+======================================== */
+
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#loginForm label {
+    margin-top: 8px;
+    color: #344054;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+#loginForm input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #d0d5dd;
+    border-radius: 10px;
+    outline: none;
+    background: white;
+    color: #20283e;
+}
+
+#loginForm input:focus {
+    border-color: #7467f5;
+    box-shadow: 0 0 0 3px #eeedff;
+}
+
+#loginForm input::placeholder {
+    color: #98a2b3;
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 85px !important;
+}
+
+.toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    padding: 8px;
+    border: none;
+    background: transparent;
+    color: #6157cd;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.login-button {
+    width: 100%;
+    min-height: 49px;
+    margin-top: 19px;
+    border: none;
+    border-radius: 10px;
+    background: #6c63ff;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.login-button:hover:not(:disabled) {
+    background: #574ee2;
+}
+
+.login-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   KOMUNIKATY
+======================================== */
+
+.login-message {
+    margin: 0 0 20px;
+    padding: 13px 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.login-message[hidden] {
+    display: none;
+}
+
+.login-message.error {
+    background: #fff0f0;
+    border: 1px solid #f5baba;
+    color: #a12c2c;
+}
+
+.login-message.success {
+    background: #edf9f1;
+    border: 1px solid #b7e5c4;
+    color: #267744;
+}
+
+.security-note {
+    margin-top: 26px;
+    color: #98a2b3;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   TELEFONY I TABLETY
+======================================== */
+
+@media (max-width: 850px) {
+
+    .login-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .login-intro {
+        display: none;
+    }
+
+    .login-panel {
+        min-height: 100vh;
+        padding: 24px;
+    }
+
+    .mobile-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 38px;
+        color: #253047;
+        font-size: 24px;
+        font-weight: 750;
+    }
+
+    .login-card h2 {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .login-panel {
+        padding: 18px;
+    }
+
+    .login-card h2 {
+        font-size: 26px;
+    }
+}

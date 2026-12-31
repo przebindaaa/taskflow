@@ -1,0 +1,217 @@
+
+/* ========================================
+   TASKFLOW - OSOBY ODPOWIEDZIALNE
+======================================== */
+
+/* Pole wykonawcy w formularzu */
+
+#taskAssignee {
+    width: 100%;
+    padding: 11px 12px;
+    box-sizing: border-box;
+    border: 1px solid #ccd2df;
+    border-radius: 8px;
+    background-color: white;
+    color: #253047;
+    font: inherit;
+}
+
+#taskAssignee:focus {
+    outline: 2px solid #a5a0ff;
+    border-color: #6c63ff;
+}
+
+#taskAssignee:disabled {
+    background-color: #f2f4f7;
+    color: #667085;
+    cursor: not-allowed;
+}
+
+.assignee-form-hint {
+    margin: -4px 0 10px;
+    color: #667085;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ========================================
+   KARTY ZADAŃ KANBAN
+======================================== */
+
+.kanban-column .task-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+    margin: 12px 0;
+    padding: 16px;
+    background: white;
+    border: 1px solid #e4e7ec;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.task-card-title {
+    margin: 0;
+    color: #253047;
+    font-size: 16px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.task-card-description {
+    margin: 0;
+    color: #667085;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.task-card-priority,
+.task-card-deadline {
+    margin: 0;
+    color: #475467;
+    font-size: 13px;
+}
+
+/* ========================================
+   OSOBA ODPOWIEDZIALNA NA KARCIE
+======================================== */
+
+.task-card-assignee {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-top: 9px;
+    margin-top: 3px;
+    border-top: 1px solid #eef0f4;
+}
+
+.task-assignee-avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #eeedff;
+    color: #5b52d6;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.task-assignee-name {
+    color: #253047;
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.task-assignee-unassigned-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    border: 1px dashed #cbd0d9;
+    border-radius: 50%;
+    color: #98a2b3;
+    font-size: 22px;
+}
+
+.task-assignee-unassigned {
+    color: #98a2b3;
+    font-size: 12px;
+}
+
+/* ========================================
+   ZMIANA STATUSU ZADANIA
+======================================== */
+
+.task-status-label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475467;
+}
+
+.task-status-select {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #ccd2df;
+    border-radius: 8px;
+    background-color: white;
+    color: #253047;
+    font: inherit;
+    font-weight: 400;
+}
+
+/* ========================================
+   PRZYCISKI EDYTUJ I USUŃ
+======================================== */
+
+.task-card-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.task-card-actions button {
+    flex: 1;
+    min-width: 70px;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.task-edit-btn {
+    background-color: #f59e0b;
+}
+
+.task-edit-btn:hover {
+    background-color: #d97706;
+}
+
+.task-delete-btn {
+    background-color: #dc3545;
+}
+
+.task-delete-btn:hover {
+    background-color: #b02a37;
+}
+
+.task-card-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.task-empty-message {
+    padding: 12px 0;
+    color: #98a2b3;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ========================================
+   RESPONSYWNOŚĆ
+======================================== */
+
+@media (max-width: 600px) {
+
+    .task-card-actions {
+        flex-direction: column;
+    }
+
+    .task-card-actions button {
+        width: 100%;
+    }
+}

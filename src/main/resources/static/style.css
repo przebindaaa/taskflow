@@ -1,0 +1,1064 @@
+
+/* ============================================
+   TASKFLOW - PROFESJONALNY PANEL
+   WERSJA ZE SPOJNYM LOGO
+   ============================================ */
+
+:root {
+    --primary:#6358d9;
+    --primary-dark:#4f45bd;
+    --primary-light:#f0eeff;
+    --sidebar:#192238;
+    --sidebar-hover:#293351;
+    --sidebar-text:#b7c1d5;
+    --background:#f7f8fc;
+    --surface:#ffffff;
+    --surface-soft:#fafbff;
+    --text:#202b40;
+    --text-secondary:#657187;
+    --text-muted:#929caf;
+    --border:#e4e9f2;
+    --success:#15996b;
+    --warning:#e99e18;
+    --danger:#dc4052;
+    --radius-sm:9px;
+    --radius-md:13px;
+    --radius-lg:17px;
+    --shadow-sm:0 2px 9px rgba(20,35,65,0.035);
+    --shadow-md:0 10px 30px rgba(20,35,65,0.08);
+    --shadow-lg:0 22px 65px rgba(15,23,42,0.18);
+}
+
+/* GLOBALNE */
+
+*,
+*::before,
+*::after {
+    box-sizing:border-box;
+}
+
+html {
+    scroll-behavior:smooth;
+}
+
+body {
+    margin:0;
+    min-height:100vh;
+    font-family:Arial,sans-serif;
+    font-size:14px;
+    line-height:1.55;
+    color:var(--text);
+    background-color:var(--background);
+    -webkit-font-smoothing:antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+    font-family:Arial,sans-serif;
+}
+
+button {
+    border:1px solid transparent;
+    border-radius:var(--radius-sm);
+    padding:11px 17px;
+    min-height:42px;
+    background:var(--primary);
+    color:white;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    background:var(--primary-dark);
+    transform:translateY(-1px);
+}
+
+button:disabled {
+    opacity:0.55;
+    cursor:not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline:3px solid rgba(99,88,217,0.26);
+    outline-offset:3px;
+}
+
+[hidden] {
+    display:none!important;
+}
+
+/* UKLAD */
+
+.app-container {
+    display:flex;
+    min-height:100vh;
+    width:100%;
+}
+
+.sidebar {
+    position:sticky;
+    top:0;
+    width:258px;
+    height:100vh;
+    flex-shrink:0;
+    padding:31px 18px;
+    overflow-y:auto;
+    background:#192238;
+    border-right:1px solid rgba(255,255,255,0.06);
+    color:white;
+}
+
+/* LOGO - TAKIE JAK NA LOGINIE */
+
+.sidebar h2 {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:0 10px 43px;
+    color:white;
+    font-size:26px;
+    font-weight:700;
+    letter-spacing:-0.5px;
+}
+
+.sidebar h2::before {
+    content:"✓";
+    display:grid;
+    place-items:center;
+    width:46px;
+    height:46px;
+    flex-shrink:0;
+    border-radius:13px;
+    background:linear-gradient(135deg,#877dff,#574be0);
+    color:white;
+    font-size:29px;
+    line-height:1;
+    font-weight:700;
+}
+
+.sidebar nav {
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+}
+
+.sidebar nav a {
+    display:flex;
+    align-items:center;
+    min-height:46px;
+    padding:11px 15px;
+    border:1px solid transparent;
+    border-radius:10px;
+    color:var(--sidebar-text);
+    font-size:14px;
+    font-weight:500;
+    text-decoration:none;
+    transition:
+        color 0.18s ease,
+        background-color 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.sidebar nav a:hover {
+    color:white;
+    background:rgba(255,255,255,0.08);
+}
+
+.sidebar nav a.active {
+    color:white;
+    background:rgba(132,122,245,0.16);
+    border-color:rgba(174,166,255,0.19);
+    font-weight:600;
+}
+
+/* ZAWARTOSC */
+
+.main-content {
+    flex:1;
+    width:100%;
+    min-width:0;
+    max-width:1800px;
+    margin:0 auto;
+    padding:40px clamp(22px,3.2vw,58px) 65px;
+}
+
+/* GORNY PASEK */
+
+.topbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:24px;
+    margin-bottom:38px;
+    padding-bottom:24px;
+    border-bottom:1px solid var(--border);
+}
+
+.topbar-heading {
+    min-width:0;
+}
+
+.topbar h1 {
+    margin:0;
+    color:var(--text);
+    font-size:clamp(26px,2.2vw,33px);
+    font-weight:700;
+    letter-spacing:-0.75px;
+    line-height:1.2;
+}
+
+.topbar p {
+    margin:9px 0 0;
+    color:var(--text-secondary);
+    font-size:14px;
+}
+
+.topbar-actions {
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.current-user-box {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    min-height:54px;
+    padding:8px 13px;
+    border:1px solid var(--border);
+    border-radius:var(--radius-md);
+    background:var(--surface);
+    box-shadow:var(--shadow-sm);
+}
+
+.current-user-avatar {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:39px;
+    height:39px;
+    flex-shrink:0;
+    border-radius:12px;
+    background:var(--primary-light);
+    color:var(--primary-dark);
+    font-size:18px;
+    font-weight:700;
+}
+
+.current-user-details {
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+}
+
+.current-user-details strong {
+    color:var(--text);
+    font-size:13px;
+    font-weight:700;
+}
+
+.current-user-details span {
+    color:var(--text-secondary);
+    font-size:11px;
+}
+
+#addTaskBtn,
+#addProjectBtn,
+#addUserBtn {
+    background:var(--primary);
+    color:white;
+    font-weight:600;
+    white-space:nowrap;
+    border-radius:10px;
+    box-shadow:0 4px 12px rgba(99,88,217,0.12);
+}
+
+#addTaskBtn:hover,
+#addProjectBtn:hover,
+#addUserBtn:hover {
+    background:var(--primary-dark);
+}
+
+.logout-button,
+#logoutBtn {
+    background:white;
+    border:1px solid var(--border);
+    color:var(--text-secondary);
+    font-weight:600;
+    box-shadow:none;
+}
+
+.logout-button:hover:not(:disabled),
+#logoutBtn:hover:not(:disabled) {
+    background:#fff1f2;
+    border-color:#fecdd3;
+    color:#be3545;
+}
+
+/* SEKCJE */
+
+.projects,
+.tasks,
+.team-section {
+    margin-bottom:39px;
+    scroll-margin-top:24px;
+}
+
+.projects-header,
+.tasks-section-header,
+.team-header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    margin-bottom:20px;
+}
+
+.projects-header h2,
+.tasks-section-header h2,
+.team-header h2 {
+    margin:0;
+    color:var(--text);
+    font-size:21px;
+    font-weight:700;
+    letter-spacing:-0.45px;
+}
+
+.team-header p {
+    margin:5px 0 0;
+    color:var(--text-secondary);
+    font-size:13px;
+}
+
+/* KARTY PROJEKTOW */
+
+.projects-grid {
+    display:grid;
+    grid-template-columns:
+        repeat(auto-fill,minmax(min(100%,290px),1fr));
+    gap:20px;
+}
+
+.project-card,
+.projects-grid .project-card {
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    max-width:none;
+    min-height:205px;
+    padding:23px;
+    overflow:hidden;
+    overflow-wrap:anywhere;
+    border:1px solid var(--border);
+    border-radius:17px;
+    background:var(--surface);
+    box-shadow:var(--shadow-sm);
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.project-card::before {
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:3px;
+    background:linear-gradient(90deg,#675ce1,#b1aafa);
+}
+
+.projects-grid .project-card {
+    cursor:pointer;
+}
+
+.projects-grid .project-card:hover {
+    transform:translateY(-3px);
+    border-color:#cfcaf5;
+    box-shadow:var(--shadow-md);
+}
+
+.project-card h3,
+.projects-grid .project-card h3 {
+    margin:4px 0 10px;
+    color:var(--text);
+    font-size:17px;
+    font-weight:700;
+    letter-spacing:-0.25px;
+    line-height:1.4;
+}
+
+.project-card p,
+.projects-grid .project-card p {
+    margin:0 0 12px;
+    color:var(--text-secondary);
+    font-size:13px;
+    line-height:1.7;
+    white-space:pre-wrap;
+}
+
+.taskflow-project-role {
+    display:inline-flex;
+    align-self:flex-start;
+    width:fit-content;
+    padding:5px 10px;
+    border-radius:100px;
+    background:var(--primary-light);
+    color:var(--primary-dark)!important;
+    font-size:11px!important;
+    font-weight:700;
+}
+
+.project-actions {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:7px;
+    margin-top:auto;
+    padding-top:18px;
+}
+
+.project-card button,
+.projects-grid .project-card button {
+    min-height:36px;
+    margin:0;
+    padding:8px 11px;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:600;
+}
+
+/* PRZYCISKI PROJEKTOW */
+
+.project-card .edit-project-btn,
+.projects-grid .edit-project-btn {
+    background:#f3f5f9;
+    color:#39465f;
+    border:1px solid #e0e5ee;
+    box-shadow:none;
+}
+
+.project-card .edit-project-btn:hover:not(:disabled),
+.projects-grid .edit-project-btn:hover:not(:disabled) {
+    background:#e9edf5;
+    color:#263248;
+    border-color:#ccd5e5;
+}
+
+.project-card .delete-project-btn,
+.projects-grid .delete-project-btn {
+    background:#fff0f2;
+    color:#c83d4e;
+    border:1px solid #ffdce2;
+    box-shadow:none;
+}
+
+.project-card .delete-project-btn:hover:not(:disabled),
+.projects-grid .delete-project-btn:hover:not(:disabled) {
+    background:#ffe3e7;
+    color:#a92c3b;
+    border-color:#f9b9c4;
+}
+
+.project-card .manage-members-btn,
+.projects-grid .manage-members-btn {
+    background:var(--primary-light);
+    color:var(--primary-dark);
+    border:1px solid #ddd9ff;
+    box-shadow:none;
+}
+
+.project-card .manage-members-btn:hover:not(:disabled),
+.projects-grid .manage-members-btn:hover:not(:disabled) {
+    background:#e2dfff;
+    color:#3f37ad;
+}
+
+/* FILTR */
+
+.project-filter {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:13px;
+    margin-bottom:20px;
+    padding:16px 19px;
+    border:1px solid var(--border);
+    border-radius:var(--radius-md);
+    background:var(--surface);
+    box-shadow:var(--shadow-sm);
+}
+
+.project-filter label {
+    color:var(--text);
+    font-size:13px;
+    font-weight:600;
+}
+
+.project-filter select {
+    min-width:230px;
+    max-width:100%;
+    min-height:42px;
+    padding:9px 13px;
+    border:1px solid #dfe4ee;
+    border-radius:10px;
+    background:var(--surface-soft);
+    color:var(--text);
+    cursor:pointer;
+}
+
+/* KANBAN */
+
+.kanban-board {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:start;
+    gap:20px;
+}
+
+.kanban-column {
+    min-width:0;
+    min-height:390px;
+    padding:18px;
+    border:1px solid #e6ebf4;
+    border-radius:17px;
+    background:#f0f3f9;
+}
+
+.kanban-column h3 {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:0 0 19px;
+    padding:2px 1px 15px;
+    border-bottom:1px solid #e0e5ef;
+    color:var(--text);
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:-0.15px;
+    line-height:1.4;
+}
+
+.kanban-column h3::before {
+    content:"";
+    width:10px;
+    height:10px;
+    flex-shrink:0;
+    border-radius:50%;
+    background:#9aa8be;
+    box-shadow:0 0 0 4px rgba(154,168,190,0.12);
+}
+
+#todoColumn h3::before {
+    background:#8d98ac;
+    box-shadow:0 0 0 4px rgba(141,152,172,0.14);
+}
+
+#progressColumn h3::before {
+    background:#e5a13e;
+    box-shadow:0 0 0 4px rgba(229,161,62,0.14);
+}
+
+#doneColumn h3::before {
+    background:#20ac78;
+    box-shadow:0 0 0 4px rgba(32,172,120,0.14);
+}
+
+/* KARTY ZADAN */
+
+.task-card {
+    position:relative;
+    min-width:0;
+    margin-bottom:13px;
+    padding:18px;
+    overflow-wrap:anywhere;
+    border:1px solid #e5e9f1;
+    border-left:4px solid var(--primary);
+    border-radius:12px;
+    background:white;
+    box-shadow:0 2px 8px rgba(24,39,68,0.04);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.task-card:hover {
+    transform:translateY(-2px);
+    box-shadow:0 9px 22px rgba(24,39,68,0.09);
+    border-color:#dcdff0;
+}
+
+.task-card h4,
+.task-card h3 {
+    margin:0 0 12px;
+    color:var(--text);
+    font-size:14px;
+    font-weight:700;
+    line-height:1.5;
+}
+
+.task-card p {
+    margin:0 0 10px;
+    line-height:1.6;
+}
+
+.task-card .task-description {
+    color:var(--text-secondary);
+    font-size:13px;
+    line-height:1.7;
+    white-space:pre-wrap;
+}
+
+.task-card .task-details {
+    color:var(--text-secondary);
+    font-size:12px;
+    line-height:1.7;
+}
+
+.task-card select {
+    max-width:100%;
+    min-height:35px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:6px 9px;
+    background:var(--surface-soft);
+    color:var(--text);
+}
+
+.task-card button {
+    min-height:34px;
+    margin-top:10px;
+    padding:8px 11px;
+    border-radius:8px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.task-card .edit-task-btn {
+    margin-left:0;
+    background:#f3f5f9;
+    border:1px solid #e0e5ee;
+    color:#39465f;
+    box-shadow:none;
+}
+
+.task-card .edit-task-btn:hover:not(:disabled) {
+    background:#e9edf5;
+    color:#263248;
+    border-color:#ccd5e5;
+}
+
+.task-card .delete-task-btn {
+    margin-left:7px;
+    background:#fff0f2;
+    border:1px solid #ffdce2;
+    color:#c83d4e;
+    box-shadow:none;
+}
+
+.task-card .delete-task-btn:hover:not(:disabled) {
+    background:#ffe3e7;
+    color:#a92c3b;
+    border-color:#f9b9c4;
+}
+
+#todoColumn .task-card {
+    border-left-color:#9ca8bc;
+}
+
+#progressColumn .task-card {
+    border-left-color:#e5a13e;
+}
+
+#doneColumn .task-card {
+    border-left-color:#20ac78;
+}
+
+/* FORMULARZE */
+
+dialog.task-dialog {
+    width:min(510px,calc(100vw - 28px));
+    max-width:510px;
+    max-height:88vh;
+    padding:29px;
+    overflow-y:auto;
+    border:1px solid var(--border);
+    border-radius:20px;
+    background:var(--surface);
+    color:var(--text);
+    box-shadow:var(--shadow-lg);
+}
+
+dialog.task-dialog::backdrop {
+    background:rgba(16,24,43,0.64);
+    backdrop-filter:blur(4px);
+}
+
+#taskForm,
+#projectForm {
+    display:flex;
+    flex-direction:column;
+    gap:11px;
+}
+
+#taskForm h2,
+#projectForm h2 {
+    margin:0 0 10px;
+    color:var(--text);
+    font-size:23px;
+    font-weight:700;
+}
+
+#taskForm label,
+#projectForm label {
+    color:#39465d;
+    font-size:13px;
+    font-weight:600;
+}
+
+#taskForm input,
+#taskForm textarea,
+#taskForm select,
+#projectForm input,
+#projectForm textarea {
+    display:block;
+    width:100%;
+    min-height:43px;
+    padding:11px 13px;
+    border:1px solid #dfe4ed;
+    border-radius:10px;
+    background:#fafbfe;
+    color:var(--text);
+    font-size:13px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+#taskForm textarea,
+#projectForm textarea {
+    min-height:90px;
+    resize:vertical;
+}
+
+#taskForm input:focus,
+#taskForm textarea:focus,
+#taskForm select:focus,
+#projectForm input:focus,
+#projectForm textarea:focus {
+    border-color:var(--primary);
+    background:white;
+    box-shadow:0 0 0 4px rgba(98,88,232,0.10);
+}
+
+.assignee-form-hint {
+    margin:0;
+    color:var(--text-muted);
+    font-size:12px;
+    line-height:1.5;
+}
+
+.form-actions {
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:17px;
+    padding-top:17px;
+    border-top:1px solid var(--border);
+}
+
+#cancelTaskBtn,
+#cancelProjectBtn {
+    background:#f1f3f8;
+    border:1px solid var(--border);
+    color:var(--text-secondary);
+}
+
+#cancelTaskBtn:hover,
+#cancelProjectBtn:hover {
+    background:#e8ebf3;
+    color:var(--text);
+}
+
+#submitTaskBtn,
+#submitProjectBtn {
+    font-weight:600;
+}
+
+/* DROBNE ULEPSZENIA */
+
+.projects-grid button,
+.kanban-column button,
+.users-grid button {
+    max-width:100%;
+}
+
+#projectsContainer:empty::after {
+    content:"Brak projektów do wyświetlenia.";
+    display:block;
+    padding:28px;
+    border:1px dashed #d9deea;
+    border-radius:var(--radius-md);
+    background:white;
+    color:var(--text-secondary);
+    font-size:13px;
+}
+
+.kanban-column > .task-card:last-child {
+    margin-bottom:0;
+}
+
+/* KARTY UZYTKOWNIKOW */
+
+.user-card .user-actions .edit-user-btn {
+    background:#f3f5f9;
+    color:#39465f;
+    border:1px solid #e0e5ee;
+    box-shadow:none;
+}
+
+.user-card .user-actions .edit-user-btn:hover:not(:disabled) {
+    background:#e9edf5;
+    color:#263248;
+    border-color:#ccd5e5;
+}
+
+.user-card .user-actions .delete-user-btn {
+    background:#fff0f2;
+    color:#c83d4e;
+    border:1px solid #ffdce2;
+    box-shadow:none;
+}
+
+.user-card .user-actions .delete-user-btn:hover:not(:disabled) {
+    background:#ffe3e7;
+    color:#a92c3b;
+    border-color:#f9b9c4;
+}
+
+/* RESPONSYWNOSC */
+
+@media (max-width:1250px) {
+
+    .main-content {
+        padding:28px 25px 48px;
+    }
+
+    .topbar {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .topbar-actions {
+        justify-content:flex-start;
+        width:100%;
+    }
+
+    .sidebar {
+        width:226px;
+    }
+
+    .kanban-board {
+        gap:12px;
+    }
+
+    .kanban-column {
+        padding:13px;
+    }
+}
+
+@media (max-width:1000px) {
+
+    .kanban-board {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+
+    #doneColumn {
+        grid-column:1 / -1;
+        min-height:250px;
+    }
+}
+
+@media (max-width:760px) {
+
+    .app-container {
+        display:block;
+    }
+
+    .sidebar {
+        position:relative;
+        top:auto;
+        width:100%;
+        height:auto;
+        padding:16px 18px;
+    }
+
+    .sidebar h2 {
+        margin:0 0 15px;
+        font-size:23px;
+    }
+
+    .sidebar h2::before {
+        width:35px;
+        height:35px;
+        font-size:18px;
+    }
+
+    .sidebar nav {
+        flex-direction:row;
+        gap:7px;
+        overflow-x:auto;
+        padding-bottom:3px;
+    }
+
+    .sidebar nav a {
+        flex:0 0 auto;
+        min-height:39px;
+        padding:9px 12px;
+        font-size:12px;
+        white-space:nowrap;
+    }
+
+    .main-content {
+        padding:25px 18px 45px;
+    }
+
+    .topbar {
+        margin-bottom:27px;
+    }
+
+    .topbar h1 {
+        font-size:26px;
+    }
+
+    .kanban-board {
+        grid-template-columns:1fr;
+    }
+
+    #doneColumn {
+        grid-column:auto;
+    }
+
+    .kanban-column {
+        min-height:230px;
+        padding:15px;
+    }
+
+    .projects-grid {
+        grid-template-columns:
+            repeat(auto-fill,minmax(min(100%,255px),1fr));
+    }
+}
+
+@media (max-width:520px) {
+
+    .projects-header,
+    .tasks-section-header,
+    .team-header {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .topbar-actions {
+        align-items:stretch;
+        flex-direction:column;
+    }
+
+    .current-user-box {
+        width:100%;
+    }
+
+    #addTaskBtn,
+    #addProjectBtn,
+    #addUserBtn,
+    #logoutBtn {
+        width:100%;
+    }
+
+    .projects-grid {
+        grid-template-columns:1fr;
+    }
+
+    .project-filter {
+        align-items:stretch;
+        flex-direction:column;
+    }
+
+    .project-filter select {
+        width:100%;
+        min-width:0;
+    }
+
+    dialog.task-dialog {
+        padding:21px;
+        border-radius:16px;
+    }
+
+    .form-actions {
+        flex-direction:column-reverse;
+    }
+
+    .form-actions button {
+        width:100%;
+    }
+}
+
+/* DOSTEPNOSC */
+
+@media (prefers-reduced-motion:reduce) {
+
+    html {
+        scroll-behavior:auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration:0.01ms!important;
+        animation-duration:0.01ms!important;
+    }
+}
+
+/* ============================================
+   TASKFLOW - POPRAWKA IKONY WYLOGOWANIA
+   ============================================ */
+
+.sidebar-logout-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+}
+
+.sidebar-logout-icon svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+}

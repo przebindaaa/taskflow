@@ -1,0 +1,14 @@
+
+package com.taskflow.dto;
+
+import java.time.LocalDate;
+
+public record TaskRequest(
+        String title,
+        String description,
+        String priority,
+        LocalDate deadline,
+        Long projectId,
+        Long assigneeId
+) {
+}

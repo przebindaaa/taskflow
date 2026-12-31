@@ -1,0 +1,514 @@
+
+/* ============================================
+   TASKFLOW - ETAP 56E
+   SPÓJNA TYPOGRAFIA I KANBAN
+   ============================================ */
+
+/* ============================================
+   1. SPÓJNA TYPOGRAFIA APLIKACJI
+   ============================================ */
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Nagłówki głównych sekcji */
+
+.projects-header h2,
+.tasks-section-header h2,
+.team-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.4px;
+}
+
+/* Karty projektów */
+
+.projects-grid .project-card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.projects-grid .project-card p {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Karty użytkowników */
+
+.users-grid .user-card h3,
+.users-grid .user-card strong {
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.users-grid .user-card p {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* Przyciskom nadajemy wspólny rozmiar */
+
+.projects-grid .project-card button,
+.kanban-column .task-card button,
+.users-grid .user-card button {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+/* ============================================
+   2. POLE WYKONAWCY W FORMULARZU
+   ============================================ */
+
+#taskAssignee {
+    display: block;
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #dfe4ee;
+    border-radius: 9px;
+
+    background: #fafbfe;
+    color: #202b40;
+
+    font: inherit;
+    font-size: 13px;
+}
+
+#taskAssignee:focus {
+    outline: 2px solid #d6d1ff;
+    border-color: #7669df;
+}
+
+#taskAssignee:disabled {
+    background: #f2f4f7;
+    color: #667085;
+    cursor: not-allowed;
+}
+
+.assignee-form-hint {
+    margin: -4px 0 8px;
+    color: #657187;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ============================================
+   3. TABLICA KANBAN
+   ============================================ */
+
+.kanban-board {
+    align-items: start;
+    gap: 18px;
+}
+
+.kanban-board .kanban-column {
+    min-width: 0;
+    min-height: 290px;
+
+    padding: 16px;
+
+    border: 1px solid #e6ebf4;
+    border-radius: 16px;
+
+    background: #f0f3f9;
+}
+
+/* Nagłówki kolumn */
+
+.kanban-board .kanban-column > h3 {
+    margin: 0 0 15px;
+    padding: 2px 0 13px;
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    border-bottom: 1px solid #dfe5ef;
+}
+
+/* ============================================
+   4. KARTY ZADAŃ
+   ============================================ */
+
+.kanban-column .task-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0 0 12px;
+    padding: 17px;
+
+    background: #ffffff;
+
+    border: 1px solid #e4e9f1;
+    border-radius: 12px;
+
+    box-shadow:
+        0 3px 12px rgba(27, 40, 65, 0.045);
+
+    overflow-wrap: anywhere;
+
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease;
+}
+
+.kanban-column .task-card:last-child {
+    margin-bottom: 0;
+}
+
+.kanban-column .task-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 9px 22px rgba(27, 40, 65, 0.075);
+}
+
+/* Delikatne oznaczenia statusów */
+
+#todoColumn .task-card {
+    border-left: 3px solid #9ca8bc;
+}
+
+#progressColumn .task-card {
+    border-left: 3px solid #e5a13e;
+}
+
+#doneColumn .task-card {
+    border-left: 3px solid #20ac78;
+}
+
+/* ============================================
+   5. TYTUŁ ZADANIA
+   ============================================ */
+
+.kanban-column .task-card .task-card-title,
+.kanban-column .task-card h3,
+.kanban-column .task-card h4 {
+    margin: 0 0 7px;
+
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: -0.2px;
+
+    color: #202b40;
+}
+
+/* ============================================
+   6. OPIS ZADANIA
+   ============================================ */
+
+.kanban-column .task-card .task-card-description,
+.kanban-column .task-card .task-description {
+    margin: 0 0 12px;
+
+    color: #657187;
+
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.5;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ============================================
+   7. PRIORYTET
+   ============================================ */
+
+.kanban-column .task-card .task-card-priority {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 0 0 8px;
+    padding: 5px 9px;
+
+    background: #f5f7fb;
+    border: 1px solid #e3e7ef;
+    border-radius: 7px;
+
+    color: #48566d;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* ============================================
+   8. TERMIN
+   ============================================ */
+
+.kanban-column .task-card .task-card-deadline {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+
+    margin: 0 0 10px;
+
+    color: #657187;
+
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* ============================================
+   9. WYKONAWCA
+   ============================================ */
+
+.kanban-column .task-card .task-card-assignee {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin: 2px 0 10px;
+    padding: 11px 0 0;
+
+    border-top: 1px solid #edf0f5;
+}
+
+.task-assignee-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+
+    border-radius: 50%;
+
+    background: #eeedff;
+    color: #5b52d6;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.task-assignee-name {
+    color: #253047;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.task-assignee-unassigned-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 32px;
+
+    border: 1px dashed #cbd0d9;
+    border-radius: 50%;
+
+    color: #98a2b3;
+    font-size: 21px;
+}
+
+.task-assignee-unassigned {
+    color: #98a2b3;
+    font-size: 12px;
+}
+
+/* ============================================
+   10. STATUS ZADANIA
+   ============================================ */
+
+.task-status-label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    margin: 0 0 10px;
+
+    color: #475467;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.task-status-select {
+    display: block;
+
+    width: 100%;
+    min-height: 38px;
+
+    padding: 8px 10px;
+
+    border: 1px solid #dfe4ee;
+    border-radius: 8px;
+
+    background: #fafbfe;
+    color: #253047;
+
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+
+    cursor: pointer;
+}
+
+.task-status-select:focus {
+    outline: 2px solid #d6d1ff;
+    outline-offset: 1px;
+    border-color: #7669df;
+}
+
+/* ============================================
+   11. PRZYCISKI NA KARTACH ZADAŃ
+   ============================================ */
+
+.task-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin: 0;
+}
+
+.kanban-column .task-card-actions button {
+    flex: 1;
+    min-width: 70px;
+    min-height: 37px;
+
+    margin: 0;
+    padding: 9px 12px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    box-shadow: none;
+
+    transition:
+        background-color 0.18s ease,
+        border-color 0.18s ease,
+        color 0.18s ease,
+        transform 0.18s ease;
+}
+
+/* EDYTUJ */
+
+.kanban-column .task-card-actions .task-edit-btn {
+    background: #f3f5f9;
+    color: #39465f;
+    border-color: #e0e5ee;
+}
+
+.kanban-column .task-card-actions .task-edit-btn:hover:not(:disabled) {
+    background: #e9edf5;
+    color: #263248;
+    border-color: #ccd5e5;
+}
+
+/* USUŃ */
+
+.kanban-column .task-card-actions .task-delete-btn {
+    background: #fff0f2;
+    color: #c83d4e;
+    border-color: #ffdce2;
+}
+
+.kanban-column .task-card-actions .task-delete-btn:hover:not(:disabled) {
+    background: #ffe3e7;
+    color: #a92c3b;
+    border-color: #f9b9c4;
+}
+
+.kanban-column .task-card-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ============================================
+   12. PUSTA KOLUMNA
+   ============================================ */
+
+.task-empty-message {
+    margin: 0;
+    padding: 22px 10px;
+
+    color: #98a2b3;
+
+    font-size: 13px;
+    text-align: center;
+}
+
+/* ============================================
+   13. RESPONSYWNOŚĆ
+   ============================================ */
+
+@media (max-width: 1250px) {
+
+    .kanban-board {
+        gap: 12px;
+    }
+
+    .kanban-board .kanban-column {
+        padding: 13px;
+    }
+
+    .kanban-column .task-card {
+        padding: 14px;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .kanban-board {
+        grid-template-columns: 1fr;
+    }
+
+    .kanban-board .kanban-column {
+        min-height: 200px;
+        padding: 14px;
+    }
+
+    #doneColumn {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .kanban-column .task-card {
+        padding: 14px;
+    }
+
+    .task-card-actions {
+        flex-direction: column;
+    }
+
+    .kanban-column .task-card-actions button {
+        width: 100%;
+        flex: none;
+    }
+}

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TaskFlow - Test MEMBER</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 45px 20px;
+            font-family: Arial, sans-serif;
+            background: #f5f6fb;
+            color: #242a40;
+        }
+
+        .card {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 32px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px #00000012;
+        }
+
+        h1 {
+            color: #6259e8;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        button {
+            padding: 14px 22px;
+            border: none;
+            border-radius: 9px;
+            background: #6c63ff;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .results {
+            margin-top: 24px;
+            padding: 20px;
+            background: #f0f2f8;
+            border-radius: 10px;
+            white-space: pre-wrap;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+        }
+
+        .notice {
+            padding: 14px;
+            margin-bottom: 20px;
+            background: #fff7e6;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="card">
+
+    <h1>TaskFlow</h1>
+
+    <h2>Etap 43 - Bezpieczeństwo roli MEMBER</h2>
+
+    <p>
+        Test sprawdza, czy członek projektu
+        nie może edytować projektu ani
+        zarządzać jego zespołem.
+    </p>
+
+    <div class="notice">
+        Zaloguj się na konto MEMBER,
+        czyli użytkownika ID 11.
+        Nie uruchamiaj testu jako ADMIN.
+    </div>
+
+    <p>
+        Test samodzielnie odnajduje projekt,
+        w którym użytkownik ma rolę MEMBER.
+    </p>
+
+    <button id="testButton" type="button">
+        Uruchom test bezpieczeństwa
+    </button>
+
+    <div
+            id="results"
+            class="results"
+            role="status"
+            aria-live="polite">
+        Test jeszcze nie został uruchomiony.
+    </div>
+
+</main>
+
+<script>
+    "use strict";
+
+    const testButton =
+        document.getElementById("testButton");
+
+    const results =
+        document.getElementById("results");
+
+    // ========================================
+    // POMOCNICZE POBIERANIE DANYCH
+    // ========================================
+
+    async function getJson(url) {
+
+        const response = await fetch(url, {
+            credentials: "same-origin",
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error(
+                "Błąd pobierania " + url +
+                " (HTTP " + response.status + ")"
+            );
+        }
+
+        return response.json();
+    }
+
+    // ========================================
+    // TEST BEZPIECZEŃSTWA
+    // ========================================
+
+    testButton.addEventListener("click", async () => {
+
+        // Test jest jednorazowy.
+        testButton.disabled = true;
+
+        results.textContent =
+            "Sprawdzanie konta i uprawnień...";
+
+        try {
+
+            // ====================================
+            // 1. AKTUALNY UŻYTKOWNIK
+            // ====================================
+
+            const permissions =
+                await getJson("/api/me/permissions");
+
+            if (permissions.userId !== 11) {
+
+                throw new Error(
+                    "Test wymaga konta ID 11. " +
+                    "Aktualne ID: " + permissions.userId
+                );
+            }
+
+            if (permissions.admin === true) {
+
+                throw new Error(
+                    "Konto testowe jest administratorem. " +
+                    "Test został zatrzymany."
+                );
+            }
+
+            // ====================================
+            // 2. PROJEKT Z ROLĄ MEMBER
+            // ====================================
+
+            const memberProject =
+                permissions.projects.find(
+                    project =>
+                        project.role === "MEMBER"
+                        &&
+                        project.canEditProject === false
+                        &&
+                        project.canManageMembers === false
+                );
+
+            if (!memberProject) {
+
+                throw new Error(
+                    "Nie znaleziono projektu z rolą MEMBER."
+                );
+            }
+
+            const projectId = memberProject.projectId;
+
+            results.textContent =
+                "Zalogowany użytkownik: ID 11" +
+                "\nProjekt: " + memberProject.projectName +
+                "\nID projektu: " + projectId +
+                "\nRola: MEMBER";
+
+            // ====================================
+            // 3. POBIERAMY PROJEKT
+            // ====================================
+
+            const projects =
+                await getJson("/api/projects");
+
+            const project = projects.find(
+                item => item.id === projectId
+            );
+
+            if (!project) {
+
+                throw new Error(
+                    "Nie znaleziono projektu w API."
+                );
+            }
+
+            if (
+                typeof project.name !== "string" ||
+                typeof project.description !== "string"
+                    && project.description != null
+            ) {
+
+                throw new Error(
+                    "Nieprawidłowe dane projektu."
+                );
+            }
+
+            // ====================================
+            // 4. TOKEN CSRF
+            // ====================================
+
+            const csrf = await getJson("/auth/csrf");
+
+            if (!csrf.token) {
+
+                throw new Error(
+                    "Brak tokenu CSRF."
+                );
+            }
+
+            // ====================================
+            // TEST 1: EDYCJA PROJEKTU
+            // ====================================
+
+            // Przesyłamy taką samą nazwę i opis,
+            // jakie projekt ma już w bazie.
+            // Jeżeli serwer nie zablokuje operacji,
+            // nie zamierzamy zmieniać ich wartości.
+
+            const editResponse = await fetch(
+                "/api/projects/" + projectId,
+                {
+                    method: "PUT",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-TOKEN": csrf.token
+                    },
+                    body: JSON.stringify({
+                        name: project.name,
+                        description:
+                            project.description || ""
+                    })
+                }
+            );
+
+            const test1 = editResponse.status;
+
+            results.textContent +=
+                "\n\nTEST 1 - Edycja projektu: " +
+                test1 +
+                (
+                    test1 === 403
+                        ? " ZALICZONY"
+                        : " NIEZALICZONY"
+                );
+
+            if (test1 !== 403) {
+
+                results.textContent +=
+                    "\nTest 2 pominięty." +
+                    "\nNie uruchamiaj testu ponownie.";
+
+                return;
+            }
+
+            // ====================================
+            // TEST 2: ZMIANA ROLI W ZESPOLE
+            // ====================================
+
+            // Celowo używamy nieistniejącego ID,
+            // aby nie zmieniać uprawnień
+            // prawdziwego członka projektu.
+            //
+            // Oczekujemy zablokowania żądania
+            // przez Spring Security (403).
+
+            const nonexistentUserId = 999999999;
+
+            const roleResponse = await fetch(
+                "/api/projects/" + projectId +
+                "/members/" +
+                nonexistentUserId +
+                "/role",
+                {
+                    method: "PUT",
+                    credentials: "same-origin",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-TOKEN": csrf.token
+                    },
+                    body: JSON.stringify({
+                        role: "MEMBER"
+                    })
+                }
+            );
+
+            const test2 = roleResponse.status;
+
+            results.textContent +=
+                "\nTEST 2 - Zarządzanie zespołem: " +
+                test2 +
+                (
+                    test2 === 403
+                        ? " ZALICZONY"
+                        : " NIEZALICZONY"
+                );
+
+            // ====================================
+            // PODSUMOWANIE
+            // ====================================
+
+            if (test1 === 403 && test2 === 403) {
+
+                results.textContent +=
+                    "\n\nOBA TESTY ZALICZONE!";
+
+            } else {
+
+                results.textContent +=
+                    "\n\nWYNIK WYMAGA SPRAWDZENIA." +
+                    "\nNie uruchamiaj testu ponownie.";
+            }
+
+        } catch (error) {
+
+            results.textContent +=
+                "\n\nBŁĄD: " + error.message;
+
+            console.error(error);
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Logowanie - TaskFlow</title>
+
+    <link rel="stylesheet" href="/login.css">
+</head>
+
+<body>
+
+<main class="login-layout">
+
+    <section class="login-intro">
+
+        <div class="brand">
+            <span class="brand-icon">✓</span>
+            <span>TaskFlow</span>
+        </div>
+
+        <div class="intro-content">
+
+            <p class="eyebrow">
+                SYSTEM ZARZĄDZANIA PROJEKTAMI
+            </p>
+
+            <h1>
+                Zarządzaj pracą zespołu
+                w jednym miejscu.
+            </h1>
+
+            <p class="intro-description">
+                Organizuj projekty, przydzielaj zadania,
+                kontroluj ich realizację i współpracuj
+                ze swoim zespołem.
+            </p>
+
+            <div class="intro-features">
+
+                <div class="feature">
+                    <span class="feature-icon">✓</span>
+                    Tablica zadań Kanban
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">✓</span>
+                    Zarządzanie projektami
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">✓</span>
+                    Współpraca zespołowa
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="intro-footer">
+            Julia Przebinda
+        </p>
+
+        </div>
+
+    </section>
+
+    <section class="login-panel">
+
+        <div class="login-card">
+
+            <div class="mobile-brand">
+                <span class="brand-icon">✓</span>
+                TaskFlow
+            </div>
+
+            <div class="welcome-icon">
+                <span>✓</span>
+            </div>
+
+            <h2>Witaj ponownie!</h2>
+
+            <p class="login-subtitle">
+                Zaloguj się, aby przejść
+                do swojego panelu projektowego.
+            </p>
+
+            <div
+                    id="loginMessage"
+                    class="login-message"
+                    role="status"
+                    aria-live="polite"
+                    hidden>
+            </div>
+
+            <!--
+              Formularz obsługuje Spring Security.
+              Pole username zawiera adres e-mail.
+            -->
+            <form
+                    id="loginForm"
+                    action="/login"
+                    method="post">
+
+                <label for="username">
+                    Adres e-mail
+                </label>
+
+                <input
+                        type="email"
+                        id="username"
+                        name="username"
+                        placeholder="np. anna@example.com"
+                        autocomplete="username"
+                        maxlength="150"
+                        required
+                >
+
+                <label for="password">
+                    Hasło
+                </label>
+
+                <div class="password-wrapper">
+
+                    <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Wprowadź hasło"
+                            autocomplete="current-password"
+                            required
+                    >
+
+                    <button
+                            type="button"
+                            id="togglePassword"
+                            class="toggle-password"
+                            aria-label="Pokaż hasło"
+                            aria-pressed="false">
+                        Pokaż
+                    </button>
+
+                </div>
+
+                <input
+                        type="hidden"
+                        id="csrfToken"
+                        name="_csrf"
+                        value=""
+                >
+
+                <button
+                        type="submit"
+                        id="loginButton"
+                        class="login-button"
+                        disabled>
+                    Przygotowywanie logowania...
+                </button>
+
+            </form>
+
+            <p class="security-note">
+                Dostęp wyłącznie dla użytkowników
+                posiadających konto TaskFlow.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+    "use strict";
+
+    // ========================================
+    // KOMUNIKATY FORMULARZA
+    // ========================================
+
+    const loginMessage =
+        document.getElementById("loginMessage");
+
+    const loginButton =
+        document.getElementById("loginButton");
+
+    const loginForm =
+        document.getElementById("loginForm");
+
+    const csrfInput =
+        document.getElementById("csrfToken");
+
+    function showLoginMessage(message, type) {
+
+        loginMessage.hidden = false;
+        loginMessage.textContent = message;
+        loginMessage.className =
+            "login-message " + type;
+    }
+
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    if (params.has("error")) {
+
+        showLoginMessage(
+            "Nieprawidłowy adres e-mail lub hasło.",
+            "error"
+        );
+
+    } else if (params.has("logout")) {
+
+        showLoginMessage(
+            "Wylogowano pomyślnie.",
+            "success"
+        );
+    }
+
+    // ========================================
+    // POBIERANIE TOKENU CSRF
+    // ========================================
+
+    async function prepareLoginForm() {
+
+        try {
+
+            const response = await fetch(
+                "/auth/csrf",
+                {
+                    credentials: "same-origin",
+                    cache: "no-store"
+                }
+            );
+
+            if (!response.ok) {
+                throw new Error(
+                    "Nie udało się pobrać tokenu CSRF."
+                );
+            }
+
+            const data = await response.json();
+
+            if (!data.token || !data.parameterName) {
+                throw new Error(
+                    "Serwer nie zwrócił poprawnego tokenu."
+                );
+            }
+
+            csrfInput.name = data.parameterName;
+            csrfInput.value = data.token;
+
+            loginButton.disabled = false;
+            loginButton.textContent = "Zaloguj się";
+
+        } catch (error) {
+
+            console.error(error);
+
+            showLoginMessage(
+                "Nie można przygotować logowania. " +
+                "Odśwież stronę i spróbuj ponownie.",
+                "error"
+            );
+
+            loginButton.disabled = true;
+            loginButton.textContent =
+                "Logowanie niedostępne";
+        }
+    }
+
+    loginForm.addEventListener("submit", event => {
+
+        if (!csrfInput.value) {
+
+            event.preventDefault();
+
+            showLoginMessage(
+                "Formularz nie jest jeszcze gotowy.",
+                "error"
+            );
+
+            return;
+        }
+
+        loginButton.disabled = true;
+        loginButton.textContent = "Logowanie...";
+    });
+
+    // ========================================
+    // POKAZYWANIE I UKRYWANIE HASŁA
+    // ========================================
+
+    const togglePassword =
+        document.getElementById("togglePassword");
+
+    const passwordInput =
+        document.getElementById("password");
+
+    togglePassword.addEventListener("click", () => {
+
+        const isHidden =
+            passwordInput.type === "password";
+
+        passwordInput.type =
+            isHidden ? "text" : "password";
+
+        togglePassword.textContent =
+            isHidden ? "Ukryj" : "Pokaż";
+
+        togglePassword.setAttribute(
+            "aria-pressed",
+            String(isHidden)
+        );
+
+        togglePassword.setAttribute(
+            "aria-label",
+            isHidden ? "Ukryj hasło" : "Pokaż hasło"
+        );
+    });
+
+    prepareLoginForm();
+</script>
+
+</body>
+</html>
